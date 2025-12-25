@@ -5,17 +5,139 @@
 /* ============================================
    Top Bar Styles
    ============================================ */
-.topbar {
+
+/* Search Section - Outside Card */
+.dashboard-search-section {
+  margin-bottom: var(--space-md);
+}
+
+.topbar-search-only {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-lg) var(--space-2xl);
-  background: var(--color-bg-main);
+  width: 100%;
+}
+
+.topbar-search-only .search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-full);
+  padding: 10px var(--space-lg);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  max-width: 380px;
+}
+
+.topbar-search-only .search-wrapper:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(232, 74, 95, 0.08);
+}
+
+/* Search Actions - Right Side */
+.search-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.toggle-view-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 18px;
+}
+
+.toggle-view-btn:hover {
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+}
+
+.user-profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.sunset-avatar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    #87CEEB 0%,
+    #87CEEB 20%,
+    #FFD700 20%,
+    #FFD700 35%,
+    #FFA500 35%,
+    #FFA500 50%,
+    #FF6347 50%,
+    #FF6347 65%,
+    #8B4513 65%,
+    #8B4513 100%
+  );
+  border-radius: var(--radius-full);
+}
+
+.add-btn-primary {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 18px;
+}
+
+.add-btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: scale(1.05);
+}
+
+/* Content Section - Inside Card */
+.topbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+/* Original topbar (for fallback) */
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-xl);
+  background: transparent;
   gap: var(--space-xl);
 }
 
+.topbar-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  flex: 1;
+  max-width: 600px;
+}
+
 .topbar-search {
-  flex: 0 1 380px;
+  width: 100%;
 }
 
 .search-wrapper {
@@ -27,6 +149,7 @@
   padding: 10px var(--space-lg);
   border: 1px solid var(--color-border);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  max-width: 380px;
 }
 
 .search-wrapper:focus-within {
@@ -56,14 +179,12 @@
 .topbar-users {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  flex: 1;
-  justify-content: flex-start;
+  gap: var(--space-sm);
 }
 
 .add-user-btn {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-full);
   border: 2px dashed var(--color-border);
   display: flex;
@@ -84,24 +205,19 @@
 .user-avatars {
   display: flex;
   align-items: center;
-  margin-left: -8px;
+  gap: var(--space-xs);
 }
 
 .user-avatar-item {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  padding: 6px var(--space-md) 6px 8px;
+  gap: var(--space-xs);
+  padding: 4px var(--space-sm) 4px 4px;
   background: var(--color-bg-sidebar);
   border-radius: var(--radius-full);
   cursor: pointer;
   transition: background var(--transition-fast);
   border: 1px solid var(--color-border-light);
-  margin-left: -4px;
-}
-
-.user-avatar-item:first-child {
-  margin-left: var(--space-md);
 }
 
 .user-avatar-item:hover {
@@ -118,20 +234,20 @@
 }
 
 .avatar-placeholder {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: var(--font-xs);
+  font-size: 10px;
   font-weight: 600;
   flex-shrink: 0;
 }
 
 .avatar-name {
-  font-size: var(--font-sm);
+  font-size: var(--font-xs);
   color: var(--color-text-primary);
   font-weight: 500;
   white-space: nowrap;
@@ -141,26 +257,29 @@
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
+  background: var(--color-bg-input);
+  padding: 6px;
+  border-radius: var(--radius-lg);
 }
 
 .action-btn {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-md);
   border: none;
-  background: var(--color-bg-sidebar);
+  background: white;
   color: var(--color-text-secondary);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--font-lg);
+  font-size: var(--font-md);
   transition: all var(--transition-fast);
 }
 
 .action-btn:hover {
-  background: var(--color-bg-input);
+  background: var(--color-bg-main);
   color: var(--color-text-primary);
 }
 
@@ -180,30 +299,30 @@
    ============================================ */
 .stats-section {
   margin-bottom: var(--space-md);
+  width: 100%;
 }
 
 .stats-row {
   display: flex;
-  gap: var(--space-md);
-  margin-bottom: var(--space-lg);
-  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
 }
 
-/* Revenue Card */
-.revenue-card {
-  flex: 2;
-  min-width: 280px;
+/* Revenue Section - No Card */
+.revenue-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
-  padding: var(--space-xl) !important;
+  gap: var(--space-xs);
+  min-width: 180px;
+  padding-right: var(--space-md);
 }
 
 .revenue-label {
   font-size: var(--font-sm);
   color: var(--color-text-secondary);
   font-weight: 500;
-  margin-bottom: 2px;
 }
 
 .revenue-value {
@@ -214,14 +333,14 @@
 }
 
 .revenue-amount {
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 600;
   color: var(--color-text-primary);
   letter-spacing: -0.5px;
 }
 
 .revenue-cents {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 500;
 }
 
@@ -246,49 +365,40 @@
 }
 
 .revenue-comparison {
-  font-size: var(--font-sm);
+  font-size: var(--font-xs);
   color: var(--color-text-tertiary);
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
   margin-top: var(--space-xs);
-}
-
-.revenue-comparison svg {
-  font-size: var(--font-xs);
 }
 
 /* Mini Stats Cards */
 .mini-stat-card {
-  flex: 1;
-  padding: var(--space-lg) !important;
+  min-width: 90px;
+  padding: var(--space-sm) var(--space-md) !important;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  min-width: 100px;
+  gap: 2px;
 }
 
 .mini-stat-label {
-  font-size: var(--font-xs);
+  font-size: 11px;
   color: var(--color-text-tertiary);
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
   font-weight: 500;
 }
 
 .mini-stat-value {
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .mini-stat-sub {
-  font-size: var(--font-xs);
+  font-size: 11px;
   color: var(--color-text-tertiary);
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: 4px;
 }
 
 .mini-stat-sub.positive {
@@ -296,64 +406,94 @@
 }
 
 .mini-stat-sub.negative {
-  color: var(--color-error);
+  color: var(--color-primary);
 }
 
-/* Best Deal Card */
-.best-deal-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.best-deal-user {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-xs);
-}
-
-.best-deal-name {
-  font-size: var(--font-xs);
+.win-rate-value {
   color: var(--color-text-tertiary);
 }
 
-/* Progress Bar Row */
-.progress-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  padding: var(--space-md) 0;
-  border-bottom: 1px solid var(--color-border-light);
+/* Deals Badge */
+.deals-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  display: inline-block;
+  width: fit-content;
 }
 
-.progress-row:last-child {
-  border-bottom: none;
+/* Dark Card Styles */
+.card-dark .mini-stat-label {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.card-dark .mini-stat-value {
+  color: white;
+}
+
+.card-dark .mini-stat-sub {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Accent Card Styles */
+.card-accent .mini-stat-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.card-accent .mini-stat-value {
+  color: white;
+}
+
+.card-accent .mini-stat-sub {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Progress Inline Row */
+.progress-inline-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg-input);
+  border-radius: var(--radius-xl);
+  flex-wrap: wrap;
+}
+
+.progress-inline-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: white;
+  padding: 4px 12px 4px 4px;
+  border-radius: var(--radius-full);
 }
 
 .progress-avatar {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 600;
   color: white;
   flex-shrink: 0;
 }
 
 .progress-amount {
-  font-size: var(--font-sm);
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-text-primary);
-  min-width: 75px;
+  min-width: 55px;
 }
 
-.progress-bar-container {
-  flex: 1;
-  height: 6px;
+.progress-bar-inline {
+  width: 50px;
+  height: 5px;
   background: var(--color-border-light);
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -361,15 +501,14 @@
 
 .progress-bar {
   height: 100%;
-  background: var(--color-primary);
   border-radius: var(--radius-full);
   transition: width var(--transition-slow);
 }
 
 .progress-percent {
-  font-size: var(--font-sm);
+  font-size: 12px;
   color: var(--color-text-tertiary);
-  min-width: 50px;
+  min-width: 40px;
   text-align: right;
 }
 
@@ -383,26 +522,40 @@
   font-weight: 500;
   cursor: pointer;
   transition: background var(--transition-fast);
-  margin-left: var(--space-sm);
+  flex-shrink: 0;
 }
 
 .details-btn:hover {
   background: #333;
 }
 
+/* Best Deal Card */
+.best-deal-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
 /* ============================================
    Platform Cards Styles
    ============================================ */
 .platforms-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-lg);
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
 }
 
 .platform-list-card {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  min-width: 200px;
+}
+
+.referrer-chart-card {
+  flex: 1;
+  min-width: 200px;
 }
 
 .platform-card-header {
@@ -488,14 +641,6 @@
 }
 
 /* Referrer Chart Card */
-.referrer-chart-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  align-items: center;
-  justify-content: center;
-}
-
 .referrer-chart {
   display: flex;
   align-items: flex-end;
@@ -544,7 +689,7 @@
    ============================================ */
 .sales-table-card {
   overflow: hidden;
-  padding: var(--space-md) var(--space-lg) !important;
+  padding: var(--space-md) var(--space-md) !important;
 }
 
 .sales-table {
@@ -554,8 +699,8 @@
 
 .sales-table th {
   text-align: left;
-  padding: var(--space-sm) var(--space-md);
-  font-size: 10px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 9px;
   font-weight: 600;
   color: var(--color-text-tertiary);
   border-bottom: 1px solid var(--color-border-light);
@@ -564,7 +709,7 @@
 }
 
 .sales-table td {
-  padding: var(--space-md);
+  padding: var(--space-sm) var(--space-sm);
   font-size: var(--font-sm);
   border-bottom: 1px solid var(--color-border-light);
   vertical-align: middle;
@@ -591,18 +736,18 @@
 .sales-user-name {
   font-weight: 500;
   color: var(--color-text-primary);
-  font-size: var(--font-sm);
+  font-size: 12px;
 }
 
 .sales-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  height: 24px;
+  min-width: 26px;
+  height: 22px;
   padding: 0 var(--space-sm);
   border-radius: var(--radius-full);
-  font-size: var(--font-xs);
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -736,6 +881,12 @@
   position: relative;
 }
 
+/* Charts Section */
+.charts-section {
+  margin-top: var(--space-lg);
+  width: 100%;
+}
+
 /* Platform Value Card (Dark) */
 .platform-value-card {
   background: var(--color-bg-dark);
@@ -743,6 +894,7 @@
   border-radius: var(--radius-xl);
   padding: var(--space-xl);
   border: none;
+  width: 100%;
 }
 
 .platform-value-header {
@@ -924,55 +1076,10 @@
   color: var(--color-primary);
 }
 
-/* Charts Section */
-.charts-section {
-  margin-top: var(--space-lg);
-}
-
 /* Sales Activity Section */
 .sales-activity {
   display: flex;
   flex-direction: column;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 1280px) {
-  .platforms-section,
-  .charts-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .stats-row {
-    flex-direction: column;
-  }
-
-  .mini-stat-card {
-    min-width: auto;
-  }
-
-  .topbar {
-    flex-direction: column;
-    gap: var(--space-lg);
-    padding: var(--space-lg);
-  }
-
-  .topbar-search {
-    max-width: 100%;
-    width: 100%;
-  }
-
-  .user-avatars {
-    flex-wrap: wrap;
-  }
-
-  .pie-chart-container {
-    flex-direction: column;
-  }
-
-  .sales-table {
-    display: block;
-    overflow-x: auto;
-  }
-}
+/* No responsive changes - fixed sizes */

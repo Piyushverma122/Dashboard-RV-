@@ -1,8 +1,8 @@
 /* ============================================
-   Sidebar Component
+   Sidebar Component - Tree Structure with Icon Bar
    ============================================ */
 
-import React, { useState } from 'react';
+import React, { useState, useCallback, memo } from 'react';
 import { 
   FiStar, 
   FiClock, 
@@ -12,190 +12,230 @@ import {
   FiChevronRight,
   FiPlus,
   FiSettings,
-  FiFolder
+  FiFolder,
+  FiLink
 } from 'react-icons/fi';
 import { HiOutlineViewGrid } from 'react-icons/hi';
-import { BiLayer } from 'react-icons/bi';
 import { RiCheckboxMultipleLine } from 'react-icons/ri';
+import { BiCommand } from 'react-icons/bi';
 
 const Sidebar = () => {
   const [expandedMenus, setExpandedMenus] = useState({
     dashboard: true,
+    codename: true,
     sharedWithMe: true,
     reports: true,
     myReports: true,
     shareWithMeReports: true
   });
 
-  // Toggle submenu expansion
-  const toggleMenu = (menuId) => {
+  // Toggle submenu expansion - memoized
+  const toggleMenu = useCallback((menuId) => {
     setExpandedMenus(prev => ({
       ...prev,
       [menuId]: !prev[menuId]
     }));
+  }, []);
+
+  // Tree Item Component
+  const TreeItem = ({ children, label, icon, hasChildren, isExpanded, onToggle, isActive, badge, isHighlight, level = 0 }) => {
+    return (
+      <div className={`tree-node level-${level}`}>
+        <div 
+          className={`tree-item ${isActive ? 'active' : ''} ${isHighlight ? 'highlight' : ''}`}
+          onClick={onToggle}
+        >
+          {hasChildren && (
+            <span className="tree-toggle">
+              {isExpanded ? <FiChevronDown /> : <FiChevronRight />}
+            </span>
+          )}
+          {!hasChildren && <span className="tree-spacer"></span>}
+          {icon && <span className="tree-icon">{icon}</span>}
+          <span className="tree-label">{label}</span>
+          {badge && <span className="tree-badge">{badge}</span>}
+        </div>
+        {hasChildren && isExpanded && (
+          <div className="tree-children">
+            {children}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  // Leaf Item (no children)
+  const TreeLeaf = ({ label, isActive, isHighlight, badge, level = 0 }) => {
+    return (
+      <div className={`tree-node level-${level}`}>
+        <div className={`tree-item tree-leaf ${isActive ? 'active' : ''} ${isHighlight ? 'highlight' : ''}`}>
+          <span className="tree-line"></span>
+          <span className="tree-label">{label}</span>
+          {badge && <span className="tree-badge">{badge}</span>}
+        </div>
+      </div>
+    );
   };
 
   return (
-    <aside className="sidebar">
-      {/* Logo Section */}
-      <div className="sidebar-logo">
-        <div className="logo-icon">C</div>
-        <span className="logo-text">
-          Codename.com
-          <FiChevronDown />
-        </span>
-      </div>
+    <div className="sidebar-container">
+      {/* Icon Sidebar - Mini */}
+      <aside className="sidebar-icons">
+        <div className="icon-logo">
+          <div className="logo-icon">C</div>
+        </div>
+        
+        <nav className="icon-nav">
+          <div className="icon-item">
+            <FiStar />
+          </div>
+          <div className="icon-item active">
+            <HiOutlineViewGrid />
+          </div>
+          <div className="icon-item">
+            <RiCheckboxMultipleLine />
+          </div>
+          <div className="icon-item">
+            <BiCommand />
+          </div>
+          <div className="icon-item">
+            <FiLink />
+          </div>
+        </nav>
 
-      {/* Main Navigation */}
-      <nav className="sidebar-nav">
-        {/* Quick Access Section */}
+        <div className="icon-footer">
+          <div className="icon-item has-notification">
+            <FiSettings />
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Sidebar - Tree */}
+      <aside className="sidebar">
+        {/* Logo Section */}
+        <div className="sidebar-logo">
+          <span className="logo-text">
+            Codename.com
+            <FiChevronDown />
+          </span>
+        </div>
+
+        {/* Main Navigation */}
+        <nav className="sidebar-nav">
+          {/* Quick Access Section */}
+          <div className="nav-section quick-access">
+            <div className="quick-item">
+              <FiStar />
+              <span>Starred</span>
+            </div>
+            <div className="quick-item">
+              <FiClock />
+              <span>Recent</span>
+            </div>
+          </div>
+
+        {/* Main Menu Items */}
         <div className="nav-section">
-          <div className="nav-item">
-            <span className="nav-item-icon"><FiStar /></span>
-            <span className="nav-item-text">Starred</span>
+          <div className="menu-item">
+            <FiList />
+            <span>Sales list</span>
           </div>
-          <div className="nav-item">
-            <span className="nav-item-icon"><FiClock /></span>
-            <span className="nav-item-text">Recent</span>
-          </div>
-          <div className="nav-item">
-            <span className="nav-item-icon"><FiList /></span>
-            <span className="nav-item-text">Sales list</span>
-          </div>
-          <div className="nav-item">
-            <span className="nav-item-icon"><FiTarget /></span>
-            <span className="nav-item-text">Goals</span>
+          <div className="menu-item">
+            <FiTarget />
+            <span>Goals</span>
           </div>
         </div>
 
-        {/* Dashboard Section */}
+        {/* Dashboard Section with Tree */}
         <div className="nav-section">
-          <div 
-            className="nav-item dashboard-active"
-            onClick={() => toggleMenu('dashboard')}
-          >
-            <span className="nav-item-icon"><HiOutlineViewGrid /></span>
-            <span className="nav-item-text">Dashboard</span>
-            <FiPlus className="nav-item-arrow" style={{ transform: 'none' }} />
+          <div className="menu-item dashboard-btn">
+            <HiOutlineViewGrid />
+            <span>Dashboard</span>
+            <FiPlus className="add-icon" />
           </div>
 
-          <div className={`nav-submenu ${expandedMenus.dashboard ? 'expanded' : ''}`}>
-            <div className="nav-submenu-item">
-              <span className="submenu-dot"></span>
-              Codename
-            </div>
-            
-            <div 
-              className="nav-item" 
-              style={{ paddingLeft: 0, marginTop: '8px' }}
-              onClick={() => toggleMenu('sharedWithMe')}
+          {/* Tree Structure */}
+          <div className="tree-container">
+            {/* Codename */}
+            <TreeItem 
+              label="Codename"
+              hasChildren={true}
+              isExpanded={expandedMenus.codename}
+              onToggle={() => toggleMenu('codename')}
+              level={0}
             >
-              <span className="nav-item-text">Shared with me</span>
-              <FiChevronDown className={`nav-item-arrow ${expandedMenus.sharedWithMe ? '' : 'collapsed'}`} />
-            </div>
-            
-            <div className={`nav-submenu ${expandedMenus.sharedWithMe ? 'expanded' : ''}`} style={{ paddingLeft: 0 }}>
-              <div className="nav-submenu-item">
-                <span className="submenu-dot"></span>
-                Cargo2go
-              </div>
-              <div className="nav-submenu-item">
-                <span className="submenu-dot"></span>
-                Cloud3r
-                <span className="nav-item-badge" style={{ marginLeft: 'auto' }}>2</span>
-              </div>
-              <div className="nav-submenu-item">
-                <span className="submenu-dot"></span>
-                Idioma
-              </div>
-              <div className="nav-submenu-item">
-                <span className="submenu-dot"></span>
-                Syllables
-              </div>
-              <div className="nav-submenu-item">
-                <span className="submenu-dot"></span>
-                x-0b
-              </div>
-            </div>
+              {/* Shared with me */}
+              <TreeItem 
+                label="Shared with me"
+                hasChildren={true}
+                isExpanded={expandedMenus.sharedWithMe}
+                onToggle={() => toggleMenu('sharedWithMe')}
+                level={1}
+              >
+                <TreeLeaf label="Cargo2go" level={2} />
+                <TreeLeaf label="Cloudz3r" badge="2" level={2} />
+                <TreeLeaf label="Idioma" level={2} />
+                <TreeLeaf label="Syllables" level={2} />
+                <TreeLeaf label="x-0b" level={2} />
+              </TreeItem>
+            </TreeItem>
           </div>
         </div>
 
         {/* Reports Section */}
         <div className="nav-section">
-          <div className="nav-section-title">
-            Reports
-            <span className="nav-section-title-add"><FiPlus /></span>
+          <div className="section-header">
+            <span>Reports</span>
+            <FiPlus className="add-icon" />
           </div>
 
-          {/* Share with me */}
-          <div 
-            className="nav-item"
-            onClick={() => toggleMenu('shareWithMeReports')}
-          >
-            <span className="nav-item-icon"><BiLayer /></span>
-            <span className="nav-item-text">Share with me</span>
-            <FiChevronDown className={`nav-item-arrow ${expandedMenus.shareWithMeReports ? '' : 'collapsed'}`} />
-          </div>
-          
-          <div className={`nav-submenu ${expandedMenus.shareWithMeReports ? 'expanded' : ''}`}>
-            <div className="nav-submenu-item">
-              <span className="submenu-dot"></span>
-              Deals by user
-            </div>
-            <div className="nav-submenu-item">
-              <span className="submenu-dot"></span>
-              Deal duration
-            </div>
-          </div>
+          <div className="tree-container">
+            {/* Share with me */}
+            <TreeItem 
+              label="Share with me"
+              hasChildren={true}
+              isExpanded={expandedMenus.shareWithMeReports}
+              onToggle={() => toggleMenu('shareWithMeReports')}
+              level={0}
+            >
+              <TreeLeaf label="Deals by user" level={1} />
+              <TreeLeaf label="Deal duration" level={1} />
+            </TreeItem>
 
-          {/* My reports */}
-          <div 
-            className="nav-item"
-            onClick={() => toggleMenu('myReports')}
-          >
-            <span className="nav-item-icon"><RiCheckboxMultipleLine /></span>
-            <span className="nav-item-text">My reports</span>
-            <FiChevronDown className={`nav-item-arrow ${expandedMenus.myReports ? '' : 'collapsed'}`} />
-          </div>
-          
-          <div className={`nav-submenu ${expandedMenus.myReports ? 'expanded' : ''}`}>
-            <div className="nav-submenu-item">
-              <span className="submenu-dot"></span>
-              Emails received
-            </div>
-            <div className="nav-submenu-item">
-              <span className="submenu-dot"></span>
-              Deal duration
-            </div>
-            <div className="nav-submenu-item active">
-              <span className="submenu-dot"></span>
-              New report
-            </div>
-          </div>
+            {/* My reports */}
+            <TreeItem 
+              label="My reports"
+              hasChildren={true}
+              isExpanded={expandedMenus.myReports}
+              onToggle={() => toggleMenu('myReports')}
+              level={0}
+            >
+              <TreeLeaf label="Emails received" level={1} />
+              <TreeLeaf label="Deal duration" level={1} />
+              <TreeLeaf label="New report" isHighlight={true} level={1} />
+            </TreeItem>
 
-          {/* Analytics */}
-          <div className="nav-item">
-            <span className="nav-item-icon"><FiTarget /></span>
-            <span className="nav-item-text">Analytics</span>
-            <span className="nav-item-badge">7</span>
+            {/* Analytics */}
+            <div className="tree-node level-0">
+              <div className="tree-item tree-leaf">
+                <span className="tree-line"></span>
+                <span className="tree-label">Analytics</span>
+                <span className="tree-badge warning">7</span>
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Manage Folders */}
-        <div className="manage-folders">
-          <FiFolder />
-          Manage folders
-        </div>
-      </nav>
+        </nav>
 
       {/* Sidebar Footer */}
       <div className="sidebar-footer">
         <div className="sidebar-footer-item">
-          <FiSettings />
-          <span className="notification-dot"></span>
+          <FiFolder />
+          <span>Manage folders</span>
         </div>
       </div>
     </aside>
+    </div>
   );
 };
 

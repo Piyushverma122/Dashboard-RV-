@@ -2,22 +2,22 @@
    PlatformCards Component
    ============================================ */
 
-import React from 'react';
+import React, { memo, useMemo, useCallback } from 'react';
 import { FiFilter, FiChevronDown } from 'react-icons/fi';
 import { BsBarChartLine } from 'react-icons/bs';
 import { FaDribbble, FaInstagram, FaBehance, FaGoogle } from 'react-icons/fa';
 import { platformStats, referrerData } from '../data/dashboardData';
 
-const PlatformCards = () => {
-  // Format currency
-  const formatCurrency = (value) => {
+const PlatformCards = memo(() => {
+  // Format currency - memoized
+  const formatCurrency = useCallback((value) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0
     }).format(value);
-  };
+  }, []);
 
   // Get platform icon
   const getPlatformIcon = (iconName) => {
@@ -51,8 +51,8 @@ const PlatformCards = () => {
     }
   };
 
-  // Bar heights for referrer chart
-  const barHeights = [90, 80, 65, 75];
+  // Bar heights for referrer chart - memoized
+  const barHeights = useMemo(() => [90, 80, 65, 75], []);
 
   return (
     <div className="platforms-section">
@@ -134,6 +134,8 @@ const PlatformCards = () => {
       </div>
     </div>
   );
-};
+});
+
+PlatformCards.displayName = 'PlatformCards';
 
 export default PlatformCards;

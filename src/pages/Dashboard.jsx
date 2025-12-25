@@ -21,50 +21,58 @@ const Dashboard = () => {
 
       {/* Main Content Area */}
       <div className="dashboard-main">
-        {/* Top Bar */}
-        <TopBar />
+        {/* Search Bar - Outside Card */}
+        <div className="dashboard-search-section">
+          <TopBar showSearchOnly={true} />
+        </div>
 
-        {/* Dashboard Content */}
-        <div className="dashboard-content">
-          {/* Dashboard Header */}
-          <div className="dashboard-header">
-            <h1 className="dashboard-title">New report</h1>
-            
-            <div className="dashboard-header-actions">
-              {/* Timeframe Toggle */}
-              <div className="timeframe-toggle">
-                <div 
-                  className={`toggle-switch ${timeframeActive ? 'active' : ''}`}
-                  onClick={() => setTimeframeActive(!timeframeActive)}
-                ></div>
-                <span className="timeframe-label">Timeframe</span>
-              </div>
+        {/* Large Wrapper Card */}
+        <div className="dashboard-wrapper-card">
+          {/* Top Bar Content - Users & Actions */}
+          <TopBar showContentOnly={true} />
 
-              {/* Timeframe Selector */}
-              <div className="timeframe-selector">
-                <span>Sep 1 - Nov 30, 2023</span>
-                <FiChevronDown />
-              </div>
-            </div>
-          </div>
-
-          {/* Main Dashboard Layout */}
-          <div className="dashboard-layout">
-            {/* Left Section - Stats, Platforms, Charts */}
-            <div className="dashboard-left">
-              {/* Stats Section */}
-              <StatsCards />
-
-              {/* Middle Row: Platforms */}
-              <PlatformCards />
+          {/* Dashboard Content */}
+          <div className="dashboard-content">
+            {/* Dashboard Header */}
+            <div className="dashboard-header">
+              <h1 className="dashboard-title">New report</h1>
               
-              {/* Platform Value Chart (Dark Card) */}
-              <Charts />
+              <div className="dashboard-header-actions">
+                {/* Timeframe Toggle */}
+                <div className="timeframe-toggle">
+                  <div 
+                    className={`toggle-switch ${timeframeActive ? 'active' : ''}`}
+                    onClick={() => setTimeframeActive(!timeframeActive)}
+                  ></div>
+                  <span className="timeframe-label">Timeframe</span>
+                </div>
+
+                {/* Timeframe Selector */}
+                <div className="timeframe-selector">
+                  <span>Sep 1 - Nov 30, 2023</span>
+                  <FiChevronDown />
+                </div>
+              </div>
             </div>
 
-            {/* Right Section - Sales Activity */}
-            <div className="dashboard-right">
-              <SalesActivity />
+            {/* Main Dashboard Layout */}
+            <div className="dashboard-layout">
+              {/* Left Section - Stats, Platforms, Charts */}
+              <div className="dashboard-left">
+                {/* Stats Section */}
+                <StatsCards />
+
+                {/* Middle Row: Platforms */}
+                <PlatformCards />
+                
+                {/* Platform Value Chart (Dark Card) */}
+                <Charts />
+              </div>
+
+              {/* Right Section - Sales Activity */}
+              <div className="dashboard-right">
+                <SalesActivity />
+              </div>
             </div>
           </div>
         </div>

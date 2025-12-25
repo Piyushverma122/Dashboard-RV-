@@ -2,7 +2,7 @@
    Charts Component
    ============================================ */
 
-import React, { useState } from 'react';
+import React, { useState, memo, useMemo, useCallback } from 'react';
 import { FiChevronDown } from 'react-icons/fi';
 import { FaDribbble } from 'react-icons/fa';
 import {
@@ -17,27 +17,32 @@ import {
 } from 'recharts';
 import { platformValueData } from '../data/dashboardData';
 
-const Charts = () => {
+const Charts = memo(() => {
   const [activeTab, setActiveTab] = useState('Revenue');
-  const tabs = ['Revenue', 'Leads', 'W/L'];
+  const tabs = useMemo(() => ['Revenue', 'Leads', 'W/L'], []);
 
-  // Bar chart data with actual values
-  const barChartData = [
+  // Tab change handler
+  const handleTabChange = useCallback((tab) => {
+    setActiveTab(tab);
+  }, []);
+
+  // Bar chart data with actual values - memoized
+  const barChartData = useMemo(() => [
     { month: 'Jul', value: 2500, active: false },
     { month: 'Aug', value: 6901, active: false },
     { month: 'Sep', value: 7800, active: false },
     { month: 'Oct', value: 11035, active: true },
     { month: 'Nov', value: 9288, active: false },
-  ];
+  ], []);
 
-  // User avatars for bottom of chart
-  const userAvatars = [
+  // User avatars for bottom of chart - memoized
+  const userAvatars = useMemo(() => [
     { color: '#667eea', initials: 'AA' },
     { color: '#f093fb', initials: 'EY' },
     { color: '#e84a5f', initials: 'MA' },
     { color: '#1a1a1a', initials: 'C' },
     { color: '#9a9a9a', initials: '?' }
-  ];
+  ], []);
 
   return (
     <div className="charts-section">
@@ -57,7 +62,7 @@ const Charts = () => {
               <button
                 key={tab}
                 className={`chart-tab ${activeTab === tab ? 'active' : ''}`}
-                onClick={() => setActiveTab(tab)}
+                onClick={() => handleTabChange(tab)}
               >
                 {tab}
               </button>
@@ -160,6 +165,8 @@ const Charts = () => {
       </div>
     </div>
   );
-};
+});
+
+Charts.displayName = 'Charts';
 
 export default Charts;

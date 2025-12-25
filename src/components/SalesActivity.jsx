@@ -2,7 +2,7 @@
    SalesActivity Component
    ============================================ */
 
-import React from 'react';
+import React, { memo } from 'react';
 import DealsTable from './DealsTable';
 import { workWithPlatformsData, salesDynamicData } from '../data/dashboardData';
 import {
@@ -15,7 +15,7 @@ import {
   Cell
 } from 'recharts';
 
-const SalesActivity = () => {
+const SalesActivity = memo(() => {
   return (
     <div className="sales-activity">
       {/* Sales Table */}
@@ -128,6 +128,8 @@ const SalesActivity = () => {
       </div>
     </div>
   );
-};
+});
+
+SalesActivity.displayName = 'SalesActivity';
 
 export default SalesActivity;

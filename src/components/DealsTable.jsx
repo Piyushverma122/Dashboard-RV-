@@ -2,40 +2,37 @@
    DealsTable Component (Sales Activity Table)
    ============================================ */
 
-import React, { useState } from 'react';
-import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
+import React, { useState, memo, useCallback } from 'react';
 import { salesTeamData } from '../data/dashboardData';
 
-const DealsTable = () => {
+const DealsTable = memo(() => {
   const [expandedRow, setExpandedRow] = useState(2); // Mikasa row expanded by default
 
-  // Format currency
-  const formatCurrency = (value) => {
+  // Format currency - memoized
+  const formatCurrency = useCallback((value) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0
     }).format(value);
-  };
+  }, []);
 
-  // Toggle row expansion
-  const toggleRow = (id) => {
-    setExpandedRow(expandedRow === id ? null : id);
-  };
+  // Toggle row expansion - memoized
+  const toggleRow = useCallback((id) => {
+    setExpandedRow(prev => prev === id ? null : id);
+  }, []);
 
   return (
     <div className="card sales-table-card">
       <table className="sales-table">
         <thead>
           <tr>
-            <th style={{ width: '140px' }}></th>
-            <th style={{ width: '60px' }}>Sales</th>
-            <th style={{ width: '90px' }}>Revenue</th>
-            <th style={{ width: '60px' }}>Leads</th>
-            <th style={{ width: '50px' }}>KPI</th>
-            <th style={{ width: '100px' }}>W/L</th>
-            <th style={{ width: '40px' }}></th>
+            <th style={{ width: '120px' }}></th>
+            <th style={{ width: '60px', textAlign: 'center' }}>SALES</th>
+            <th style={{ width: '90px', textAlign: 'right' }}>REVENUE</th>
+            <th style={{ width: '60px', textAlign: 'center' }}>LEADS</th>
+            <th style={{ width: '50px', textAlign: 'center' }}>KPI</th>
           </tr>
         </thead>
         <tbody>
@@ -58,52 +55,19 @@ const DealsTable = () => {
                     <span className="sales-user-name">{person.name}</span>
                   </div>
                 </td>
-                <td>
+                <td style={{ textAlign: 'center' }}>
                   <span className={`sales-badge ${person.id === 2 ? 'success' : 'dark'}`}>
                     {person.sales}
                   </span>
                 </td>
-                <td style={{ fontWeight: 500 }}>{formatCurrency(person.revenue)}</td>
-                <td>{person.leads}</td>
-                <td>{person.kpi}</td>
-                <td>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ fontSize: '12px', color: 'var(--color-text-secondary)' }}>{person.winLoss}</span>
-                    <span style={{ 
-                      padding: '2px 8px',
-                      background: person.id === 2 ? 'var(--color-primary)' : 'var(--color-text-primary)',
-                      color: 'white',
-                      borderRadius: '12px',
-                      fontSize: '11px',
-                      fontWeight: 600
-                    }}>
-                      {person.wValue}
-                    </span>
-                    <span style={{ 
-                      padding: '2px 8px',
-                      background: 'transparent',
-                      border: '1px solid var(--color-border)',
-                      color: 'var(--color-text-secondary)',
-                      borderRadius: '12px',
-                      fontSize: '11px'
-                    }}>
-                      {person.lValue}
-                    </span>
-                  </div>
-                </td>
-                <td>
-                  <button 
-                    className={`expand-btn ${expandedRow === person.id ? 'expanded' : ''}`}
-                    onClick={() => toggleRow(person.id)}
-                  >
-                    {expandedRow === person.id ? <FiChevronUp /> : <FiChevronDown />}
-                  </button>
-                </td>
+                <td style={{ fontWeight: 500, textAlign: 'right' }}>{formatCurrency(person.revenue)}</td>
+                <td style={{ textAlign: 'center' }}>{person.leads}</td>
+                <td style={{ textAlign: 'center' }}>{person.kpi}</td>
               </tr>
               {/* Expanded row - Show achievement badges for Mikasa */}
-              {expandedRow === person.id && person.id === 2 && (
+              {expandedRow === person.id && person.hasBadge && (
                 <tr>
-                  <td colSpan="7" style={{ padding: '0 16px 12px 56px', borderBottom: '1px solid var(--color-border-light)' }}>
+                  <td colSpan="5" style={{ padding: '0 16px 12px 56px', borderBottom: '1px solid var(--color-border-light)' }}>
                     <div className="achievement-badges">
                       <span className="achievement-badge">Top sales 🔥</span>
                       <span className="achievement-badge">Sales streak 🔥</span>
@@ -118,6 +82,8 @@ const DealsTable = () => {
       </table>
     </div>
   );
-};
+});
+
+DealsTable.displayName = 'DealsTable';
 
 export default DealsTable;

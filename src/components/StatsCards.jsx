@@ -2,8 +2,8 @@
    StatsCards Component
    ============================================ */
 
-import React from 'react';
-import { FiChevronDown, FiStar, FiTrendingUp, FiTrendingDown } from 'react-icons/fi';
+import React, { memo, useMemo } from 'react';
+import { FiChevronDown, FiStar, FiTrendingUp, FiTrendingDown, FiChevronRight } from 'react-icons/fi';
 import { HiBriefcase } from 'react-icons/hi';
 import { 
   revenueData, 
@@ -11,28 +11,28 @@ import {
   salesPeopleProgress 
 } from '../data/dashboardData';
 
-const StatsCards = () => {
-  // Format currency
-  const formatCurrency = (value) => {
+const StatsCards = memo(() => {
+  // Format currency - memoized
+  const formatCurrency = useMemo(() => (value) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     }).format(value);
-  };
+  }, []);
 
-  // Format number with commas
-  const formatNumber = (value) => {
+  // Format number with commas - memoized
+  const formatNumber = useMemo(() => (value) => {
     return new Intl.NumberFormat('en-US').format(value);
-  };
+  }, []);
 
   return (
     <div className="stats-section">
       {/* Top Stats Row */}
       <div className="stats-row">
-        {/* Revenue Card */}
-        <div className="card revenue-card">
+        {/* Revenue Section - No Card */}
+        <div className="revenue-section">
           <span className="revenue-label">Revenue</span>
           <div className="revenue-value">
             <span className="revenue-amount">
@@ -69,6 +69,7 @@ const StatsCards = () => {
               M
             </div>
             <span style={{ marginLeft: '4px' }}>{statsCards.topSales.user}</span>
+            <FiChevronRight style={{ marginLeft: 'auto', color: 'var(--color-text-tertiary)', fontSize: '14px' }} />
           </div>
         </div>
 
@@ -92,66 +93,70 @@ const StatsCards = () => {
               R
             </div>
             <span style={{ marginLeft: '4px', color: 'var(--color-text-tertiary)' }}>{statsCards.bestDeal.company}</span>
+            <FiChevronRight style={{ marginLeft: 'auto', color: 'var(--color-text-tertiary)', fontSize: '14px' }} />
           </div>
         </div>
 
         {/* Deals Card - Dark */}
-        <div className="card mini-stat-card" style={{ background: '#1e1e1e', color: 'white', minWidth: '90px' }}>
-          <span className="mini-stat-label" style={{ color: 'rgba(255,255,255,0.5)' }}>Deals</span>
-          <span className="mini-stat-value">{statsCards.deals.value}</span>
-          <div className="mini-stat-sub" style={{ color: 'rgba(255,255,255,0.4)' }}>
+        <div className="card mini-stat-card card-dark">
+          <span className="mini-stat-label">Deals</span>
+          <div className="deals-badge">256</div>
+          <div className="mini-stat-sub">
             <HiBriefcase style={{ fontSize: '12px' }} /> 
             <span style={{ marginLeft: '4px' }}>{statsCards.deals.value}</span>
           </div>
         </div>
 
         {/* Value Card - Primary (Red) */}
-        <div className="card mini-stat-card" style={{ background: 'var(--color-primary)', color: 'white', minWidth: '90px' }}>
-          <span className="mini-stat-label" style={{ color: 'rgba(255,255,255,0.8)' }}>Value</span>
+        <div className="card mini-stat-card card-accent">
+          <span className="mini-stat-label">Value</span>
           <span className="mini-stat-value">{statsCards.valueCard.value}</span>
-          <div className="mini-stat-sub" style={{ color: 'rgba(255,255,255,0.8)' }}>
+          <div className="mini-stat-sub">
             <FiTrendingUp style={{ fontSize: '12px' }} /> 
             <span style={{ marginLeft: '2px' }}>{statsCards.valueCard.trend}%</span>
           </div>
         </div>
 
         {/* Win Rate Card */}
-        <div className="card mini-stat-card" style={{ minWidth: '90px' }}>
+        <div className="card mini-stat-card">
           <span className="mini-stat-label">Win rate</span>
-          <span className="mini-stat-value" style={{ color: 'var(--color-text-tertiary)' }}>—</span>
+          <span className="mini-stat-value win-rate-value">44%</span>
           <div className="mini-stat-sub negative">
-            <FiTrendingDown style={{ fontSize: '12px' }} /> 
+            <FiTrendingUp style={{ fontSize: '12px' }} /> 
             <span style={{ marginLeft: '2px' }}>{statsCards.winRate.trend}%</span>
           </div>
         </div>
       </div>
 
-      {/* Progress Rows */}
-      <div className="card" style={{ padding: 'var(--space-lg)' }}>
-        {salesPeopleProgress.map((person, index) => (
-          <div key={person.id} className="progress-row">
-            <div 
-              className="progress-avatar" 
-              style={{ background: person.color }}
-            >
-              {person.initials || person.name.split(' ').map(n => n[0]).join('')}
-            </div>
-            <span className="progress-amount">${formatNumber(person.amount)}</span>
-            <div className="progress-bar-container">
+      {/* Progress Row - Inline */}
+      <div className="progress-inline-row">
+        {salesPeopleProgress.map((person, index) => {
+          const barColors = ['#ef4444', '#ef4444', '#fca5a5', '#f97316'];
+          return (
+            <div key={person.id} className="progress-inline-item">
               <div 
-                className="progress-bar" 
-                style={{ width: `${person.percent}%` }}
-              ></div>
+                className="progress-avatar" 
+                style={{ background: person.color }}
+              >
+                {person.initials}
+              </div>
+              <span className="progress-amount">${formatNumber(person.amount)}</span>
+              <div className="progress-bar-inline">
+                <div 
+                  className="progress-bar" 
+                  style={{ width: `${person.percent}%`, background: barColors[index] }}
+                ></div>
+              </div>
+              <span className="progress-percent">{person.percent}%</span>
             </div>
-            <span className="progress-percent">{person.percent}%</span>
-            {index === salesPeopleProgress.length - 1 && (
-              <button className="details-btn">Details</button>
-            )}
-          </div>
-        ))}
+          );
+        })}
+        <button className="details-btn">Details</button>
       </div>
     </div>
   );
-};
+});
+
+StatsCards.displayName = 'StatsCards';
 
 export default StatsCards;

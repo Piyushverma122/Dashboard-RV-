@@ -129,11 +129,11 @@ export const salesTeamData = [
     sales: 41, 
     leads: 118, 
     kpi: 0.84, 
-    winLoss: '31%',
-    wValue: 12,
-    lValue: 29,
+    winLoss: '',
+    wValue: null,
+    lValue: null,
     avatar: null, 
-    color: '#4f46e5',
+    color: '#1a1a1a',
     achievements: []
   },
   { 
@@ -143,12 +143,13 @@ export const salesTeamData = [
     sales: '5k', 
     leads: 103, 
     kpi: 0.89, 
-    winLoss: '39%',
-    wValue: 21,
-    lValue: 33,
+    winLoss: '',
+    wValue: null,
+    lValue: null,
     avatar: null, 
     color: '#e84a5f',
-    achievements: ['Top sales 🔥', 'Sales streak 🔥', 'Top review ⭐']
+    achievements: ['Top sales 🔥', 'Sales streak 🔥', 'Top review ⭐'],
+    hasBadge: true
   },
   { 
     id: 3, 
@@ -157,9 +158,9 @@ export const salesTeamData = [
     sales: 22, 
     leads: 84, 
     kpi: 0.79, 
-    winLoss: '32%',
-    wValue: 7,
-    lValue: 15,
+    winLoss: '',
+    wValue: null,
+    lValue: null,
     avatar: null, 
     color: '#f472b6',
     achievements: []

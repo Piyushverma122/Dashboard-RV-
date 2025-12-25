@@ -1,19 +1,125 @@
 /* ============================================
-   Sidebar Styles
+   Sidebar Styles - Tree Structure with Icon Bar
    ============================================ */
 
-.sidebar {
-  width: var(--sidebar-width);
-  min-width: var(--sidebar-width);
-  height: 100vh;
-  background: var(--color-bg-sidebar);
-  border-right: 1px solid var(--color-border-light);
+/* Custom Scrollbar - Blend with background */
+.sidebar::-webkit-scrollbar,
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--color-bg-main);
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border);
+}
+
+/* Sidebar Container - holds both icon bar and main sidebar */
+.sidebar-container {
   display: flex;
-  flex-direction: column;
   position: fixed;
   left: 0;
   top: 0;
+  height: 100vh;
   z-index: var(--z-sticky);
+}
+
+/* Icon Sidebar - Mini Bar */
+.sidebar-icons {
+  width: 60px;
+  min-width: 60px;
+  height: 100vh;
+  background: var(--color-bg-sidebar);
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-lg) 0;
+}
+
+.icon-logo {
+  margin-bottom: var(--space-xl);
+}
+
+.icon-logo .logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--color-text-primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-light);
+  font-weight: var(--weight-bold);
+  font-size: var(--font-lg);
+}
+
+.icon-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+.icon-item {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 18px;
+  position: relative;
+}
+
+.icon-item:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-main);
+}
+
+.icon-item.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.icon-item.has-notification::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: 50%;
+}
+
+.icon-footer {
+  margin-top: auto;
+}
+
+/* Main Sidebar */
+.sidebar {
+  width: 200px;
+  min-width: 200px;
+  height: 100vh;
+  background: var(--color-bg-sidebar);
+  border-right: none;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
   padding-bottom: var(--space-xl);
@@ -37,8 +143,14 @@
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
   border-bottom: 1px solid var(--color-border-light);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.sidebar-logo:hover {
+  background: var(--color-bg-main);
 }
 
 .logo-icon {
@@ -55,7 +167,7 @@
 }
 
 .logo-text {
-  font-size: var(--font-md);
+  font-size: var(--font-sm);
   font-weight: var(--weight-semibold);
   color: var(--color-text-primary);
   display: flex;
@@ -64,182 +176,284 @@
 }
 
 .logo-text svg {
-  font-size: var(--font-sm);
+  font-size: var(--font-xs);
   color: var(--color-text-tertiary);
 }
 
 /* Navigation Section */
 .sidebar-nav {
   flex: 1;
-  padding: var(--space-lg) 0;
+  padding: var(--space-md) 0;
 }
 
 .nav-section {
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  padding: 0 var(--space-md);
 }
 
-.nav-item {
+/* Quick Access Items */
+.quick-access {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-light);
+  margin-bottom: var(--space-md);
+}
+
+.quick-item {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: 10px var(--space-lg);
-  color: var(--color-text-secondary);
-  font-size: var(--font-base);
+  padding: 8px 12px;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-sm);
   cursor: pointer;
+  border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
-  position: relative;
-  margin: 0 var(--space-sm);
-  border-radius: var(--radius-md);
 }
 
-.nav-item:hover {
+.quick-item:hover {
   color: var(--color-text-primary);
   background: var(--color-bg-main);
 }
 
-.nav-item.active {
-  color: var(--color-primary);
-  background: rgba(232, 74, 95, 0.08);
+.quick-item svg {
+  font-size: 14px;
 }
 
-.nav-item.active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 24px;
-  background: var(--color-primary);
-  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
-}
-
-.nav-item-icon {
-  width: 20px;
-  height: 20px;
+/* Menu Items */
+.menu-item {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: var(--font-lg);
-}
-
-.nav-item-text {
-  flex: 1;
-}
-
-.nav-item-badge {
-  background: var(--color-primary);
-  color: var(--color-text-light);
-  font-size: var(--font-xs);
-  font-weight: var(--weight-medium);
-  padding: 2px 6px;
-  border-radius: var(--radius-full);
-  min-width: 18px;
-  text-align: center;
-}
-
-.nav-item-arrow {
+  gap: var(--space-sm);
+  padding: 10px 12px;
+  color: var(--color-text-secondary);
   font-size: var(--font-sm);
-  color: var(--color-text-tertiary);
-  transition: transform var(--transition-fast);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
 }
 
-.nav-item.expanded .nav-item-arrow {
-  transform: rotate(180deg);
+.menu-item:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-main);
 }
 
-/* Dashboard Active State - Special Styling */
-.nav-item.dashboard-active {
+.menu-item svg {
+  font-size: 16px;
+}
+
+.menu-item .add-icon {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+/* Dashboard Button - Active State */
+.menu-item.dashboard-btn {
   background: var(--color-primary);
   color: var(--color-text-light);
-  border-radius: var(--radius-md);
-  margin: 0 var(--space-sm);
-  padding: 10px var(--space-lg);
+  margin-bottom: var(--space-sm);
 }
 
-.nav-item.dashboard-active::before {
-  display: none;
-}
-
-.nav-item.dashboard-active:hover {
+.menu-item.dashboard-btn:hover {
   background: var(--color-primary-dark);
   color: var(--color-text-light);
 }
 
-/* Sub Navigation */
-.nav-submenu {
-  padding-left: calc(var(--space-lg) + 32px);
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height var(--transition-normal);
-}
-
-.nav-submenu.expanded {
-  max-height: 500px;
-}
-
-.nav-submenu-item {
-  padding: var(--space-sm) 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-sm);
-  cursor: pointer;
-  transition: color var(--transition-fast);
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.nav-submenu-item:hover {
-  color: var(--color-text-primary);
-}
-
-.nav-submenu-item.active {
-  color: var(--color-primary);
-}
-
-.submenu-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: var(--radius-full);
-  background: var(--color-text-tertiary);
-}
-
-.nav-submenu-item.active .submenu-dot {
-  background: var(--color-primary);
-}
-
-/* Section Title */
-.nav-section-title {
+/* Section Header */
+.section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-md) var(--space-lg);
+  padding: var(--space-sm) 12px;
   font-size: var(--font-xs);
   font-weight: var(--weight-semibold);
   color: var(--color-text-tertiary);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  margin-top: var(--space-sm);
 }
 
-.nav-section-title-add {
-  width: 16px;
-  height: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.section-header .add-icon {
+  font-size: 12px;
   cursor: pointer;
-  color: var(--color-text-tertiary);
   transition: color var(--transition-fast);
 }
 
-.nav-section-title-add:hover {
+.section-header .add-icon:hover {
   color: var(--color-primary);
+}
+
+/* ============================================
+   Tree Structure Styles
+   ============================================ */
+
+.tree-container {
+  padding-left: 8px;
+}
+
+.tree-node {
+  position: relative;
+}
+
+/* Tree connecting lines */
+.tree-node.level-1::before,
+.tree-node.level-2::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-border);
+}
+
+.tree-node.level-1 {
+  padding-left: 20px;
+}
+
+.tree-node.level-2 {
+  padding-left: 40px;
+}
+
+.tree-node.level-2::before {
+  left: 28px;
+}
+
+/* Tree Item */
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  position: relative;
+  user-select: none;
+}
+
+.tree-item:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-main);
+}
+
+.tree-item.active {
+  color: var(--color-primary);
+}
+
+.tree-item.highlight {
+  color: var(--color-primary);
+  font-weight: var(--weight-medium);
+}
+
+/* Tree Toggle Icon */
+.tree-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+.tree-toggle svg {
+  font-size: 12px;
+}
+
+/* Spacer for items without children */
+.tree-spacer {
+  width: 16px;
+  flex-shrink: 0;
+}
+
+/* Tree Icon */
+.tree-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.tree-icon svg {
+  font-size: 14px;
+}
+
+/* Tree Label */
+.tree-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tree Badge */
+.tree-badge {
+  background: var(--color-primary);
+  color: var(--color-text-light);
+  font-size: 10px;
+  font-weight: var(--weight-semibold);
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  min-width: 16px;
+  text-align: center;
+  margin-left: auto;
+}
+
+.tree-badge.warning {
+  background: #f59e0b;
+}
+
+/* Tree Line for leaf items */
+.tree-line {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.tree-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.tree-line::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--color-text-tertiary);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.tree-item.highlight .tree-line::after {
+  background: var(--color-primary);
+}
+
+/* Tree Children Container */
+.tree-children {
+  position: relative;
 }
 
 /* Sidebar Footer */
 .sidebar-footer {
   padding: var(--space-lg);
   border-top: 1px solid var(--color-border-light);
+  margin-top: auto;
 }
 
 .sidebar-footer-item {
@@ -248,9 +462,10 @@
   gap: var(--space-md);
   padding: var(--space-sm) 0;
   color: var(--color-text-secondary);
-  font-size: var(--font-base);
+  font-size: var(--font-lg);
   cursor: pointer;
   transition: color var(--transition-fast);
+  position: relative;
 }
 
 .sidebar-footer-item:hover {
@@ -262,7 +477,9 @@
   height: 8px;
   background: var(--color-primary);
   border-radius: var(--radius-full);
-  margin-left: auto;
+  position: absolute;
+  top: 4px;
+  left: 14px;
 }
 
 /* Manage Folders Link */
@@ -270,15 +487,20 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-md) var(--space-lg);
+  padding: var(--space-md) 12px;
   color: var(--color-text-tertiary);
   font-size: var(--font-sm);
   cursor: pointer;
   transition: color var(--transition-fast);
+  margin-top: var(--space-md);
 }
 
 .manage-folders:hover {
   color: var(--color-text-primary);
+}
+
+.manage-folders svg {
+  font-size: 14px;
 }
 
 /* Responsive */
