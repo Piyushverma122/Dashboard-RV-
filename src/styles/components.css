@@ -298,16 +298,17 @@
    Stats Cards Styles
    ============================================ */
 .stats-section {
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
   width: 100%;
 }
 
 .stats-row {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-sm);
+  gap: var(--space-md);
   margin-bottom: var(--space-md);
-  flex-wrap: wrap;
+  width: 100%;
+  justify-content: space-between;
 }
 
 /* Revenue Section - No Card */
@@ -315,8 +316,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  min-width: 180px;
-  padding-right: var(--space-md);
+  min-width: 200px;
+  flex: 0 0 auto;
 }
 
 .revenue-label {
@@ -329,7 +330,6 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  flex-wrap: wrap;
 }
 
 .revenue-amount {
@@ -374,7 +374,9 @@
 
 /* Mini Stats Cards */
 .mini-stat-card {
-  min-width: 90px;
+  flex: 1;
+  min-width: 100px;
+  max-width: 140px;
   padding: var(--space-sm) var(--space-md) !important;
   display: flex;
   flex-direction: column;
@@ -455,7 +457,7 @@
 .progress-inline-row {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-md);
   padding: var(--space-sm) var(--space-md);
   background: var(--color-bg-input);
   border-radius: var(--radius-xl);
@@ -465,35 +467,37 @@
 .progress-inline-item {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
   background: white;
-  padding: 4px 12px 4px 4px;
+  padding: 6px 14px 6px 6px;
   border-radius: var(--radius-full);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .progress-avatar {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 9px;
-  font-weight: 600;
+  font-weight: 700;
   color: white;
   flex-shrink: 0;
+  letter-spacing: 0.5px;
 }
 
 .progress-amount {
   font-size: 12px;
   font-weight: 600;
   color: var(--color-text-primary);
-  min-width: 55px;
+  min-width: 60px;
 }
 
 .progress-bar-inline {
-  width: 50px;
-  height: 5px;
+  width: 60px;
+  height: 4px;
   background: var(--color-border-light);
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -508,7 +512,7 @@
 .progress-percent {
   font-size: 12px;
   color: var(--color-text-tertiary);
-  min-width: 40px;
+  min-width: 45px;
   text-align: right;
 }
 
@@ -1077,9 +1081,290 @@
 }
 
 /* Sales Activity Section */
-.sales-activity {
+.sales-activity-wrapper {
+  display: contents;
+}
+
+/* W/L Column Styles */
+.wl-values {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+}
+
+.w-value, .l-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.w-value {
+  background: var(--color-text-primary);
+  color: white;
+}
+
+.l-value {
+  background: var(--color-bg-input);
+  color: var(--color-text-secondary);
+}
+
+.expand-icon {
+  color: var(--color-text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.expanded-row td {
+  background: var(--color-bg-main);
+}
+
+/* Work with Platforms Card */
+.work-platforms-card {
+  padding: var(--space-md) !important;
+  position: relative;
+}
+
+/* Trending Badge */
+.trending-badge {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  background: var(--color-primary);
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trending-icon {
+  display: flex;
+  align-items: center;
+}
+
+.trending-rank {
+  font-weight: 700;
+}
+
+.trending-value {
+  font-weight: 500;
+}
+
+.work-platforms-header {
+  margin-bottom: var(--space-md);
+}
+
+.work-platforms-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Platforms Grid */
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.platform-stat-item {
   display: flex;
   flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.platform-stat-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.platform-stat-icon.dribbble {
+  background: rgba(234, 76, 137, 0.1);
+  color: var(--color-dribbble);
+}
+
+.platform-stat-icon.instagram {
+  background: rgba(225, 48, 108, 0.1);
+  color: var(--color-instagram);
+}
+
+.platform-stat-icon.google {
+  background: rgba(6, 182, 212, 0.1);
+  color: #06b6d4;
+}
+
+.platform-stat-icon.other {
+  background: var(--color-bg-input);
+  color: var(--color-text-tertiary);
+}
+
+.platform-stat-name {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.platform-stat-values {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.platform-stat-percent {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.platform-stat-amount {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* Total Stats */
+.work-platforms-total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--color-border-light);
+  margin-bottom: var(--space-md);
+}
+
+.total-percent {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.total-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* Sales Dynamic Section */
+.sales-dynamic-section {
+  border-top: 1px solid var(--color-border-light);
+  padding-top: var(--space-md);
+}
+
+.sales-dynamic-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.sales-dynamic-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.sales-dynamic-arrow {
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+}
+
+.sales-dynamic-weeks {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+}
+
+.week-label {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+/* Legacy styles for backward compatibility */
+.work-platforms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.work-platform-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.work-platform-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.work-platform-icon.dribbble {
+  background: rgba(234, 76, 137, 0.1);
+  color: var(--color-dribbble);
+}
+
+.work-platform-icon.instagram {
+  background: rgba(225, 48, 108, 0.1);
+  color: var(--color-instagram);
+}
+
+.work-platform-icon.google {
+  background: rgba(66, 133, 244, 0.1);
+  color: var(--color-google);
+}
+
+.work-platform-icon.other {
+  background: var(--color-bg-input);
+  color: var(--color-text-tertiary);
+}
+
+.work-platform-name {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.work-platforms-stats {
+  border-top: 1px solid var(--color-border-light);
+  padding-top: var(--space-md);
+}
+
+.work-stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.work-stat-percent {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.work-stat-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
 /* No responsive changes - fixed sizes */

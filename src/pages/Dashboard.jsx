@@ -57,21 +57,19 @@ const Dashboard = () => {
 
             {/* Main Dashboard Layout */}
             <div className="dashboard-layout">
-              {/* Left Section - Stats, Platforms, Charts */}
-              <div className="dashboard-left">
+              {/* Full Width Section - Stats */}
+              <div className="dashboard-full-width">
                 {/* Stats Section */}
                 <StatsCards />
 
-                {/* Middle Row: Platforms */}
-                <PlatformCards />
+                {/* Middle Row: Platforms + Sales Activity */}
+                <div className="dashboard-middle-section">
+                  <PlatformCards />
+                  <SalesActivity />
+                </div>
                 
                 {/* Platform Value Chart (Dark Card) */}
                 <Charts />
-              </div>
-
-              {/* Right Section - Sales Activity */}
-              <div className="dashboard-right">
-                <SalesActivity />
               </div>
             </div>
           </div>

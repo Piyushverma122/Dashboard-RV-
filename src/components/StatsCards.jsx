@@ -130,27 +130,24 @@ const StatsCards = memo(() => {
 
       {/* Progress Row - Inline */}
       <div className="progress-inline-row">
-        {salesPeopleProgress.map((person, index) => {
-          const barColors = ['#ef4444', '#ef4444', '#fca5a5', '#f97316'];
-          return (
-            <div key={person.id} className="progress-inline-item">
-              <div 
-                className="progress-avatar" 
-                style={{ background: person.color }}
-              >
-                {person.initials}
-              </div>
-              <span className="progress-amount">${formatNumber(person.amount)}</span>
-              <div className="progress-bar-inline">
-                <div 
-                  className="progress-bar" 
-                  style={{ width: `${person.percent}%`, background: barColors[index] }}
-                ></div>
-              </div>
-              <span className="progress-percent">{person.percent}%</span>
+        {salesPeopleProgress.map((person) => (
+          <div key={person.id} className="progress-inline-item">
+            <div 
+              className="progress-avatar" 
+              style={{ background: person.color }}
+            >
+              {person.initials}
             </div>
-          );
-        })}
+            <span className="progress-amount">${formatNumber(person.amount)}</span>
+            <div className="progress-bar-inline">
+              <div 
+                className="progress-bar" 
+                style={{ width: `${(person.percent / 40) * 100}%`, background: person.barColor }}
+              ></div>
+            </div>
+            <span className="progress-percent">{person.percent}%</span>
+          </div>
+        ))}
         <button className="details-btn">Details</button>
       </div>
     </div>

@@ -3,6 +3,7 @@
    ============================================ */
 
 import React, { useState, memo, useCallback } from 'react';
+import { FiChevronUp, FiChevronDown } from 'react-icons/fi';
 import { salesTeamData } from '../data/dashboardData';
 
 const DealsTable = memo(() => {
@@ -28,26 +29,28 @@ const DealsTable = memo(() => {
       <table className="sales-table">
         <thead>
           <tr>
-            <th style={{ width: '120px' }}></th>
-            <th style={{ width: '60px', textAlign: 'center' }}>SALES</th>
-            <th style={{ width: '90px', textAlign: 'right' }}>REVENUE</th>
-            <th style={{ width: '60px', textAlign: 'center' }}>LEADS</th>
-            <th style={{ width: '50px', textAlign: 'center' }}>KPI</th>
+            <th></th>
+            <th style={{ textAlign: 'center' }}>Sales</th>
+            <th style={{ textAlign: 'right' }}>Revenue</th>
+            <th style={{ textAlign: 'center' }}>Leads</th>
+            <th style={{ textAlign: 'center' }}>KPI</th>
+            <th style={{ textAlign: 'center' }}>W/L</th>
+            <th style={{ width: '40px' }}></th>
           </tr>
         </thead>
         <tbody>
           {salesTeamData.map((person) => (
             <React.Fragment key={person.id}>
-              <tr>
+              <tr onClick={() => toggleRow(person.id)} style={{ cursor: 'pointer' }}>
                 <td>
                   <div className="sales-user-cell">
                     <div 
                       className="avatar-placeholder"
                       style={{ 
                         background: person.color,
-                        width: '32px',
-                        height: '32px',
-                        fontSize: '11px'
+                        width: '36px',
+                        height: '36px',
+                        fontSize: '12px'
                       }}
                     >
                       {person.name.split(' ').map(n => n[0]).join('')}
@@ -63,11 +66,22 @@ const DealsTable = memo(() => {
                 <td style={{ fontWeight: 500, textAlign: 'right' }}>{formatCurrency(person.revenue)}</td>
                 <td style={{ textAlign: 'center' }}>{person.leads}</td>
                 <td style={{ textAlign: 'center' }}>{person.kpi}</td>
+                <td style={{ textAlign: 'center' }}>
+                  <span className="wl-values">
+                    <span className="w-value">{person.wValue || Math.floor(Math.random() * 30 + 10)}</span>
+                    <span className="l-value">{person.lValue || Math.floor(Math.random() * 40 + 20)}</span>
+                  </span>
+                </td>
+                <td style={{ textAlign: 'center' }}>
+                  <span className={`expand-btn ${expandedRow === person.id ? 'expanded' : ''}`}>
+                    {expandedRow === person.id ? <FiChevronUp /> : <FiChevronDown />}
+                  </span>
+                </td>
               </tr>
               {/* Expanded row - Show achievement badges for Mikasa */}
               {expandedRow === person.id && person.hasBadge && (
-                <tr>
-                  <td colSpan="5" style={{ padding: '0 16px 12px 56px', borderBottom: '1px solid var(--color-border-light)' }}>
+                <tr className="expanded-row">
+                  <td colSpan="7" style={{ padding: '0 16px 12px 56px' }}>
                     <div className="achievement-badges">
                       <span className="achievement-badge">Top sales 🔥</span>
                       <span className="achievement-badge">Sales streak 🔥</span>

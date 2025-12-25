@@ -98,10 +98,10 @@ export const statsCards = {
 
 // Progress/Sales People Data
 export const salesPeopleProgress = [
-  { id: 1, name: 'User 1', initials: 'U1', amount: 209633, percent: 39.63, avatar: null, color: '#f97316' },
-  { id: 2, name: 'User 2', initials: 'U2', amount: 156841, percent: 29.65, avatar: null, color: '#ef4444' },
-  { id: 3, name: 'User 3', initials: 'U3', amount: 117115, percent: 22.14, avatar: null, color: '#e84a5f' },
-  { id: 4, name: 'Company', initials: 'C', amount: 45386, percent: 8.58, avatar: null, color: '#1a1a1a' },
+  { id: 1, name: 'Armin A.', initials: 'AA', amount: 209633, percent: 39.63, avatar: null, color: '#1a1a1a', barColor: '#ef4444' },
+  { id: 2, name: 'Mikasa A.', initials: 'MA', amount: 156841, percent: 29.65, avatar: null, color: '#e84a5f', barColor: '#ef4444' },
+  { id: 3, name: 'Eren Y.', initials: 'EY', amount: 117115, percent: 22.14, avatar: null, color: '#f472b6', barColor: '#fca5a5' },
+  { id: 4, name: 'Company', initials: 'C', amount: 45386, percent: 8.58, avatar: null, color: '#1a1a1a', barColor: '#f97316' },
 ];
 
 // Platform Stats
@@ -129,9 +129,9 @@ export const salesTeamData = [
     sales: 41, 
     leads: 118, 
     kpi: 0.84, 
-    winLoss: '',
-    wValue: null,
-    lValue: null,
+    winLoss: '31%',
+    wValue: 12,
+    lValue: 29,
     avatar: null, 
     color: '#1a1a1a',
     achievements: []
@@ -140,12 +140,12 @@ export const salesTeamData = [
     id: 2, 
     name: 'Mikasa A.', 
     revenue: 156841, 
-    sales: '5k', 
+    sales: 54, 
     leads: 103, 
     kpi: 0.89, 
-    winLoss: '',
-    wValue: null,
-    lValue: null,
+    winLoss: '39%',
+    wValue: 21,
+    lValue: 33,
     avatar: null, 
     color: '#e84a5f',
     achievements: ['Top sales 🔥', 'Sales streak 🔥', 'Top review ⭐'],
@@ -158,9 +158,9 @@ export const salesTeamData = [
     sales: 22, 
     leads: 84, 
     kpi: 0.79, 
-    winLoss: '',
-    wValue: null,
-    lValue: null,
+    winLoss: '28%',
+    wValue: 15,
+    lValue: 38,
     avatar: null, 
     color: '#f472b6',
     achievements: []
