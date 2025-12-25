@@ -1,0 +1,119 @@
+/* ============================================
+   CSS Variables - Design System
+   ============================================ */
+
+:root {
+  /* Primary Colors */
+  --color-primary: #e84a5f;
+  --color-primary-light: #ff6b7a;
+  --color-primary-dark: #c73e50;
+  --color-primary-bg: rgba(232, 74, 95, 0.1);
+  
+  /* Background Colors */
+  --color-bg-main: #f8f6f4;
+  --color-bg-sidebar: #ffffff;
+  --color-bg-card: #ffffff;
+  --color-bg-dark: #1e1e1e;
+  --color-bg-input: #f5f3f0;
+  --color-bg-dark-card: #242424;
+  
+  /* Text Colors */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b6b6b;
+  --color-text-tertiary: #9a9a9a;
+  --color-text-light: #ffffff;
+  --color-text-muted: #b3b3b3;
+  
+  /* Status Colors */
+  --color-success: #22c55e;
+  --color-success-light: #dcfce7;
+  --color-success-dark: #16a34a;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+  
+  /* Platform Colors */
+  --color-dribbble: #ea4c89;
+  --color-instagram: #e1306c;
+  --color-behance: #1769ff;
+  --color-google: #4285f4;
+  --color-other: #06b6d4;
+  
+  /* Chart Colors */
+  --color-chart-bar: #e8e5e0;
+  --color-chart-bar-hover: #d4d0ca;
+  --color-chart-bar-active: #e84a5f;
+  --color-chart-line: #e84a5f;
+  
+  /* Border Colors */
+  --color-border: #e8e6e3;
+  --color-border-light: #f0eeeb;
+  
+  /* Shadow - Softer and more natural */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  
+  /* Border Radius - Softer */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 40px;
+  
+  /* Font Family */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Font Sizes */
+  --font-xs: 11px;
+  --font-sm: 12px;
+  --font-base: 13px;
+  --font-md: 14px;
+  --font-lg: 16px;
+  --font-xl: 18px;
+  --font-2xl: 20px;
+  --font-3xl: 24px;
+  --font-4xl: 32px;
+  --font-5xl: 40px;
+  
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  
+  /* Line Heights */
+  --line-tight: 1.2;
+  --line-normal: 1.5;
+  --line-relaxed: 1.7;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+  
+  /* Z-Index */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 300;
+  --z-tooltip: 400;
+  
+  /* Layout */
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 60px;
+}

@@ -1,0 +1,978 @@
+/* ============================================
+   Component Styles
+   ============================================ */
+
+/* ============================================
+   Top Bar Styles
+   ============================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-2xl);
+  background: var(--color-bg-main);
+  gap: var(--space-xl);
+}
+
+.topbar-search {
+  flex: 0 1 380px;
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--color-bg-sidebar);
+  border-radius: var(--radius-full);
+  padding: 10px var(--space-lg);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-wrapper:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(232, 74, 95, 0.08);
+}
+
+.search-icon {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-md);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: var(--font-sm);
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+/* User Avatars Row */
+.topbar-users {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.add-user-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 2px dashed var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.add-user-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.user-avatars {
+  display: flex;
+  align-items: center;
+  margin-left: -8px;
+}
+
+.user-avatar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 6px var(--space-md) 6px 8px;
+  background: var(--color-bg-sidebar);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border: 1px solid var(--color-border-light);
+  margin-left: -4px;
+}
+
+.user-avatar-item:first-child {
+  margin-left: var(--space-md);
+}
+
+.user-avatar-item:hover {
+  background: var(--color-bg-input);
+  z-index: 1;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background: var(--color-border);
+}
+
+.avatar-placeholder {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: var(--font-xs);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.avatar-name {
+  font-size: var(--font-sm);
+  color: var(--color-text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Top Bar Actions */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.action-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--color-bg-sidebar);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-lg);
+  transition: all var(--transition-fast);
+}
+
+.action-btn:hover {
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+}
+
+.action-btn-primary {
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+}
+
+.action-btn-primary:hover {
+  background: var(--color-primary-dark);
+  color: white;
+}
+
+/* ============================================
+   Stats Cards Styles
+   ============================================ */
+.stats-section {
+  margin-bottom: var(--space-md);
+}
+
+.stats-row {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  flex-wrap: nowrap;
+}
+
+/* Revenue Card */
+.revenue-card {
+  flex: 2;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-xl) !important;
+}
+
+.revenue-label {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.revenue-value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.revenue-amount {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: -0.5px;
+}
+
+.revenue-cents {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.revenue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.revenue-badge.positive {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.revenue-badge.highlight {
+  background: var(--color-primary);
+  color: white;
+}
+
+.revenue-comparison {
+  font-size: var(--font-sm);
+  color: var(--color-text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.revenue-comparison svg {
+  font-size: var(--font-xs);
+}
+
+/* Mini Stats Cards */
+.mini-stat-card {
+  flex: 1;
+  padding: var(--space-lg) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 100px;
+}
+
+.mini-stat-label {
+  font-size: var(--font-xs);
+  color: var(--color-text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 500;
+}
+
+.mini-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mini-stat-sub {
+  font-size: var(--font-xs);
+  color: var(--color-text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.mini-stat-sub.positive {
+  color: var(--color-success);
+}
+
+.mini-stat-sub.negative {
+  color: var(--color-error);
+}
+
+/* Best Deal Card */
+.best-deal-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.best-deal-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.best-deal-name {
+  font-size: var(--font-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* Progress Bar Row */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.progress-row:last-child {
+  border-bottom: none;
+}
+
+.progress-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+}
+
+.progress-amount {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  min-width: 75px;
+}
+
+.progress-bar-container {
+  flex: 1;
+  height: 6px;
+  background: var(--color-border-light);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+.progress-percent {
+  font-size: var(--font-sm);
+  color: var(--color-text-tertiary);
+  min-width: 50px;
+  text-align: right;
+}
+
+.details-btn {
+  padding: 8px 20px;
+  background: var(--color-text-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  margin-left: var(--space-sm);
+}
+
+.details-btn:hover {
+  background: #333;
+}
+
+/* ============================================
+   Platform Cards Styles
+   ============================================ */
+.platforms-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.platform-list-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.platform-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.filter-dropdown {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.filter-dropdown svg:first-child {
+  font-size: var(--font-md);
+}
+
+.platform-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+.platform-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-lg);
+}
+
+.platform-icon.dribbble {
+  background: rgba(234, 76, 137, 0.1);
+  color: var(--color-dribbble);
+}
+
+.platform-icon.instagram {
+  background: rgba(225, 48, 108, 0.1);
+  color: var(--color-instagram);
+}
+
+.platform-icon.behance {
+  background: rgba(23, 105, 255, 0.1);
+  color: var(--color-behance);
+}
+
+.platform-icon.google {
+  background: rgba(66, 133, 244, 0.1);
+  color: var(--color-google);
+}
+
+.platform-info {
+  flex: 1;
+}
+
+.platform-name {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.platform-value {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.platform-percent {
+  font-size: var(--font-sm);
+  color: var(--color-text-tertiary);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Referrer Chart Card */
+.referrer-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: center;
+}
+
+.referrer-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-md);
+  height: 140px;
+  padding: var(--space-lg) 0;
+}
+
+.referrer-bar {
+  width: 50px;
+  background: var(--color-chart-bar);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  transition: background var(--transition-fast);
+  position: relative;
+}
+
+.referrer-bar:hover {
+  background: var(--color-chart-bar-hover);
+}
+
+.referrer-bar-icon {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm);
+}
+
+.chart-footer {
+  text-align: center;
+  font-size: var(--font-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-2xl);
+}
+
+
+/* ============================================
+   Sales Activity / Table Styles
+   ============================================ */
+.sales-table-card {
+  overflow: hidden;
+  padding: var(--space-md) var(--space-lg) !important;
+}
+
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sales-table th {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  border-bottom: 1px solid var(--color-border-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sales-table td {
+  padding: var(--space-md);
+  font-size: var(--font-sm);
+  border-bottom: 1px solid var(--color-border-light);
+  vertical-align: middle;
+}
+
+.sales-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sales-table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.sales-table tbody tr:hover {
+  background: var(--color-bg-main);
+}
+
+.sales-user-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.sales-user-name {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  font-size: var(--font-sm);
+}
+
+.sales-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.sales-badge.primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.sales-badge.success {
+  background: var(--color-success);
+  color: white;
+}
+
+.sales-badge.dark {
+  background: var(--color-text-primary);
+  color: white;
+}
+
+.sales-badge.outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.achievement-badges {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.achievement-badge {
+  font-size: 10px;
+  padding: 4px 8px;
+  background: var(--color-bg-input);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.achievement-badge.fire {
+  background: rgba(255, 152, 0, 0.1);
+  color: var(--color-warning);
+}
+
+.expand-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.expand-btn:hover {
+  background: var(--color-bg-input);
+  color: var(--color-text-primary);
+}
+
+.expand-btn.expanded {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* ============================================
+   Charts Section Styles
+   ============================================ */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.chart-card {
+  padding: var(--space-lg);
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.chart-title {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.chart-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  padding: 3px;
+}
+
+.chart-tab {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  font-size: var(--font-xs);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-weight: 500;
+}
+
+.chart-tab.active {
+  background: white;
+  color: var(--color-text-primary);
+}
+
+.chart-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.chart-container {
+  height: 180px;
+  position: relative;
+}
+
+/* Platform Value Card (Dark) */
+.platform-value-card {
+  background: var(--color-bg-dark);
+  color: white;
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  border: none;
+}
+
+.platform-value-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.platform-selector {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-sm);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.platform-value-stats {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.platform-value-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.platform-value-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.platform-value-sub {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: var(--space-md);
+}
+
+/* Pie Chart Card */
+.pie-chart-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg) !important;
+}
+
+.pie-chart-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.pie-chart-wrapper {
+  flex: 0 0 140px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.pie-chart-legend {
+  flex: 1;
+}
+
+.pie-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 6px 0;
+  font-size: var(--font-sm);
+}
+
+.pie-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.pie-legend-label {
+  color: var(--color-text-secondary);
+  flex: 1;
+}
+
+.pie-legend-value {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-xs);
+}
+
+.pie-legend-amount {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  min-width: 60px;
+  text-align: right;
+}
+
+.pie-chart-total {
+  text-align: center;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.pie-total-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.pie-total-label {
+  font-size: var(--font-sm);
+  color: var(--color-text-tertiary);
+}
+
+/* Sales Dynamic Card */
+.sales-dynamic-card {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg) !important;
+}
+
+.sales-dynamic-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.sales-dynamic-weeks {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.week-item {
+  font-size: var(--font-xs);
+  color: var(--color-text-tertiary);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  font-weight: 500;
+}
+
+.week-item:hover,
+.week-item.active {
+  color: var(--color-text-primary);
+}
+
+/* Ranking Card */
+.ranking-card {
+  background: var(--color-bg-main);
+  border-radius: var(--radius-md);
+  padding: 10px var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.ranking-position {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ranking-value {
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Charts Section */
+.charts-section {
+  margin-top: var(--space-lg);
+}
+
+/* Sales Activity Section */
+.sales-activity {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1280px) {
+  .platforms-section,
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-row {
+    flex-direction: column;
+  }
+
+  .mini-stat-card {
+    min-width: auto;
+  }
+
+  .topbar {
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+  }
+
+  .topbar-search {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .user-avatars {
+    flex-wrap: wrap;
+  }
+
+  .pie-chart-container {
+    flex-direction: column;
+  }
+
+  .sales-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
